@@ -1,0 +1,29 @@
+# Looks for a new release once a day. To do it straight away, use Run workflow on GitHub.
+name: Update
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Update Couchlight
+        run: ./update.sh couchlight brijeshbhakta30/couchlight Couchlight
+
+      - name: Commit
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Couchlight to $(sed -nE 's/^  version "(.*)"/\1/p' Casks/couchlight.rb)"
+          git push
