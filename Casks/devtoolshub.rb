@@ -5,7 +5,7 @@ cask "devtoolshub" do
   url "https://github.com/brijeshbhakta30/DevToolsHub/releases/download/v#{version}/DevToolsHub-#{version}.dmg"
   name "DevTools Hub"
   desc "Menu bar app with everyday developer utilities"
-  homepage "https://github.com/brijeshbhakta30/DevToolsHub"
+  homepage "https://brijeshbhakta.com/DevToolsHub/"
 
   livecheck do
     url :url
