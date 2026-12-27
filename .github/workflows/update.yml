@@ -17,13 +17,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # One app's problem should not hold back the others.
       - name: Update Couchlight
+        if: always()
         run: ./update.sh couchlight brijeshbhakta30/couchlight Couchlight
 
+      - name: Update DevTools Hub
+        if: always()
+        run: ./update.sh devtoolshub brijeshbhakta30/DevToolsHub DevToolsHub
+
       - name: Commit
+        if: always()
         run: |
           if git diff --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update Couchlight to $(sed -nE 's/^  version "(.*)"/\1/p' Casks/couchlight.rb)"
+          git commit -am "Update $(git diff --name-only | xargs -n 1 basename -s .rb | paste -sd ' ' -)"
           git push
